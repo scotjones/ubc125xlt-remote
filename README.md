@@ -17,20 +17,31 @@ first: only one program can hold the port.
 
 ## Installer (.msi)
 
-`dist\UBC125XLT Remote-1.0.1-win64.msi` installs the app with Python, tkinter
-and pyserial bundled in, so the PC needs nothing else. It installs just for
-the current user (no admin prompt) into
-`%LOCALAPPDATA%\Programs\UBC125XLT Remote`, with Desktop and Start menu
-shortcuts. Uninstall from Settings > Apps.
+`dist\UBC125XLT-Remote-<version>-setup.msi` installs the app with Python,
+tkinter and pyserial bundled in, so the PC needs nothing else. The wizard:
+
+1. Welcome
+2. Install folder: default `C:\Program Files\UBC125XLT Remote` (all users
+   of the PC), with **Change...** to pick another
+3. Shortcuts: tick-boxes for a Desktop shortcut and a Start menu folder
+   (the folder also has an "Uninstall" shortcut)
+4. Install (Windows asks for admin permission, as it's for all users)
+
+Uninstall from Settings > Apps (or the Start menu "Uninstall" shortcut): it
+removes the program files and shortcuts. Your remembered COM port stays in
+`%APPDATA%\UBC125XLT Remote` (a tiny settings file).
 
 The installer isn't code-signed, so Windows SmartScreen may say "Windows
 protected your PC": click **More info**, then **Run anyway**.
 
-To rebuild it after changing the code (bump `VERSION` in setup_msi.py first,
-so the new one replaces the old):
+To rebuild it after changing the code, bump `VERSION` in setup_msi.py, then:
 
-    .venv-build\Scripts\python.exe setup_msi.py bdist_msi
+    .\build_installer.ps1
 
+That runs cx_Freeze (in `.venv-build`) to bundle the app, then WiX 5 (a local
+copy in `tools\`, installed with `dotnet tool install wix --version 5.0.2
+--tool-path .\tools` plus `tools\wix.exe extension add -g
+WixToolset.UI.wixext/5.0.2`) to make the .msi from `installer\UBC125XLT.wxs`.
 ## What's on screen
 
 - **Left: the scanner itself**, drawn after the photo of the UBC125XLT. The

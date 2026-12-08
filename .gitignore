@@ -15,3 +15,4 @@ __pycache__/
 *.bmp
 *.ico
 *.egg-info/
+tools/
