@@ -1,0 +1,17 @@
+# Python environments and build output
+.venv/
+.venv-build/
+build/
+dist/
+__pycache__/
+*.pyc
+*.msi
+
+# No images in the repository
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+*.egg-info/
