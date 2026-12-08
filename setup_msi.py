@@ -13,7 +13,7 @@ from cx_Freeze import Executable, setup
 
 APP_NAME = "UBC125XLT Remote"
 EXE_NAME = f"{APP_NAME}.exe"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 # Keep this GUID fixed forever: it lets a newer .msi replace an older install.
 UPGRADE_CODE = "{6B0E3C52-6F1E-4C8A-9E0B-2A7C1D5F9B41}"
 

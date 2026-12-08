@@ -11,12 +11,14 @@ import queue
 import threading
 import time
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import messagebox, ttk
 
 from scanner_link import ScannerLink
 
-SETTINGS_FILE = Path(os.environ.get("APPDATA", Path.home())) / "UBC125XLT Remote" / "settings.json"
+SUPPORT_URL = "https://www.paypal.me/ScotJones"
+SETTINGS_FILE =Path(os.environ.get("APPDATA", Path.home())) / "UBC125XLT Remote" / "settings.json"
 
 
 def load_settings() -> dict:
@@ -462,6 +464,18 @@ class ScannerApp(tk.Tk):
                                   "While scanning, number keys switch banks.",
                   foreground=MUTED, font=("Segoe UI", 8), justify="left").grid(
             row=9, column=0, sticky="w", pady=(16, 0))
+
+        # Small support link, pinned to the bottom-left of the side panel.
+        # Opens PayPal in the browser; never pops up or blocks anything.
+        self.side.grid_rowconfigure(11, weight=1)
+        support = ttk.Frame(self.side)
+        support.grid(row=11, column=0, sticky="sw", pady=(16, 0))
+        ttk.Label(support, text="Free forever. If it's useful, you can",
+                  foreground=MUTED, font=("Segoe UI", 8)).pack(side="left")
+        link = ttk.Label(support, text="buy me a coffee ☕", foreground=AMBER,
+                         font=("Segoe UI", 8, "underline"), cursor="hand2")
+        link.pack(side="left", padx=(3, 0))
+        link.bind("<Button-1>", lambda e: webbrowser.open(SUPPORT_URL))
 
     def _build_levels(self) -> None:
         box = ttk.Frame(self.side, padding=(0, 14, 0, 0))
