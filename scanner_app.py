@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import queue
+import sys
 import threading
 import time
 import tkinter as tk
@@ -57,11 +58,24 @@ def _enable_sharp_text() -> None:
         pass
 
 
+def _icon_path() -> Path:
+    """app.ico sits next to the .exe when installed, next to this script in development."""
+    base = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).parent
+    return base / "app.ico"
+
+
 class ScannerApp(tk.Tk):
+    def _set_icon(self) -> None:
+        try:
+            self.iconbitmap(default=str(_icon_path()))
+        except tk.TclError:
+            pass  # no icon file (e.g. not built yet): keep the default
+
     def __init__(self) -> None:
         _enable_sharp_text()
         super().__init__()
         self.title("UBC125XLT Remote")
+        self._set_icon()
         self.configure(bg=BG)
         self.resizable(False, False)
 

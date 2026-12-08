@@ -40,10 +40,14 @@ To rebuild it after changing the code, bump `VERSION` in setup_msi.py, then:
 
     .\build_installer.ps1
 
-That runs cx_Freeze (in `.venv-build`) to bundle the app, then WiX 5 (a local
+That first draws the app icon (`icons.py`, design A; needs Pillow in
+`.venv-build`), runs cx_Freeze (in `.venv-build`) to bundle the app, then WiX 5 (a local
 copy in `tools\`, installed with `dotnet tool install wix --version 5.0.2
 --tool-path .\tools` plus `tools\wix.exe extension add -g
 WixToolset.UI.wixext/5.0.2`) to make the .msi from `installer\UBC125XLT.wxs`.
+
+To see all the icon designs: `.venv-build\Scripts\python.exe icons.py preview icons.png`.
+
 ## What's on screen
 
 - **Left: the scanner itself**, drawn after the photo of the UBC125XLT. The
