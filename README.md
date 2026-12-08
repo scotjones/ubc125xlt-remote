@@ -4,6 +4,10 @@ A Windows desktop app to watch and operate a Uniden UBC125XLT scanner over USB.
 
 Free forever. If it's useful, you can [buy me a coffee](https://www.paypal.me/ScotJones).
 
+This is an independent project, not made or endorsed by Uniden. Uniden and
+UBC125XLT are names of Uniden's products and are used here only to say which
+scanner the app works with.
+
 ## Run it
 
 Double-click **run.bat**. It uses the Python virtual environment in `.venv`
